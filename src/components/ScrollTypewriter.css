@@ -1,0 +1,20 @@
+.scroll-typewriter-char {
+  opacity: 0;
+}
+
+.is-typing .scroll-typewriter-char {
+  animation: scroll-typewriter-in 1ms linear var(--scroll-typewriter-delay) forwards;
+}
+
+@keyframes scroll-typewriter-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-typewriter-char {
+    opacity: 1;
+    animation: none;
+  }
+}

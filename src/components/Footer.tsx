@@ -1,19 +1,24 @@
 import { Mail, Linkedin, Phone, Heart } from 'lucide-react';
+import type { PortfolioPage } from './Navigation';
 
-export function Footer() {
+interface FooterProps {
+  onPageChange: (page: PortfolioPage) => void;
+}
+
+export function Footer({ onPageChange }: FooterProps) {
   return (
     <footer className="bg-black dark:bg-gray-950 text-white py-12">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00A86B] to-green-600 flex items-center justify-center">
-                <span className="text-white">QH</span>
+              <div className="h-10 w-10 overflow-hidden rounded-full ring-2 ring-[#00A86B]">
+                <img src="/img/avatar.jpg" alt="" className="h-full w-full object-cover" />
               </div>
               <span>Nguyễn Quang Huy</span>
             </div>
             <p className="text-gray-400 dark:text-gray-500">
-              QA Engineer / Automation Tester
+              Game Tester
               <br />
               Ensuring quality through precision and automation.
             </p>
@@ -21,28 +26,22 @@ export function Footer() {
 
           <div>
             <h4 className="mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#about" className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors">
-                  About Me
-                </a>
-              </li>
-              <li>
-                <a href="#skills" className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors">
-                  Skills
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors">
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
+            <div className="flex flex-col items-start gap-2">
+              <button
+                type="button"
+                onClick={() => onPageChange('work')}
+                className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors"
+              >
+                My Work
+              </button>
+              <button
+                type="button"
+                onClick={() => onPageChange('life')}
+                className="text-gray-400 dark:text-gray-500 hover:text-[#00A86B] transition-colors"
+              >
+                My Life
+              </button>
+            </div>
           </div>
 
           <div>

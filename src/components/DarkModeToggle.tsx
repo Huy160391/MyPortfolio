@@ -37,7 +37,8 @@ export function DarkModeToggle() {
       size="icon"
       onClick={toggleDarkMode}
       className="rounded-full"
-      aria-label="Toggle dark mode"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Light mode' : 'Dark mode'}
     >
       {isDark ? (
         <Sun className="h-5 w-5 text-yellow-500" />

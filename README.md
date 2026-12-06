@@ -68,6 +68,10 @@ yarn start
 
 (Thay đổi lệnh tuỳ theo script có trong package.json của dự án.)
 
+## Spotify Playlist
+
+My Life nhúng playlist Spotify công khai trong mục Hobbies. Không cần thông tin API Spotify hoặc khách truy cập đăng nhập; phần phát nhạc và điều khiển do Spotify cung cấp.
+
 ## Xây dựng & Triển khai
 Bạn có thể triển khai trang này lên:
 - GitHub Pages
