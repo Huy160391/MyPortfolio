@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { skills } from '../data/skills';
 import {
+  ChevronDown,
   Wrench,
   Code,
   TestTube,
@@ -31,6 +33,9 @@ const iconMap: Record<string, any> = {
 };
 
 export function Skills() {
+  const [showAllSkills, setShowAllSkills] = useState(false);
+  const displayedSkills = showAllSkills ? skills : skills.slice(0, 8);
+
   return (
     <section id="skills" className="py-24 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
       <div className="container mx-auto px-6">
@@ -46,8 +51,11 @@ export function Skills() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {skills.map((skill, index) => {
+        <div
+          id="skills-grid"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+        >
+          {displayedSkills.map((skill, index) => {
             const Icon = iconMap[skill.name] || Wrench;
             return (
               <motion.div
@@ -73,6 +81,22 @@ export function Skills() {
             );
           })}
         </div>
+
+        {skills.length > 8 && (
+          <button
+            type="button"
+            className="skills-view-more"
+            aria-controls="skills-grid"
+            aria-expanded={showAllSkills}
+            onClick={() => setShowAllSkills((visible) => !visible)}
+          >
+            {showAllSkills ? 'View less' : 'View more'}
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-200 ${showAllSkills ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        )}
       </div>
     </section>
   );

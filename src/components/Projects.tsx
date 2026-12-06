@@ -1,10 +1,14 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { projects } from '../data/projects';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2, ChevronDown } from 'lucide-react';
 
 export function Projects() {
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const displayedProjects = showAllProjects ? projects : projects.slice(0, 2);
+
   return (
     <section id="projects" className="py-24 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-6">
@@ -20,17 +24,20 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {projects.map((project, index) => (
+        <div
+          id="projects-grid"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto"
+        >
+          {displayedProjects.map((project, index) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              className="h-full"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}
             >
-              <Card className="h-full flex flex-col hover:shadow-2xl transition-all duration-300 border-gray-200 dark:border-gray-700 dark:bg-gray-800 rounded-2xl overflow-hidden group">
-                <div className="h-2 bg-gradient-to-r from-[#00A86B] to-green-600"></div>
+              <Card className="h-full flex flex-col hover:shadow-lg transition-shadow duration-200 border-gray-200 dark:border-gray-700 dark:bg-gray-800 rounded-2xl overflow-hidden group">
                 <CardHeader className="flex-shrink-0">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2 text-[#00A86B]">
@@ -83,6 +90,21 @@ export function Projects() {
             </motion.div>
           ))}
         </div>
+        {projects.length > 2 && (
+          <button
+            type="button"
+            className="projects-view-more"
+            aria-controls="projects-grid"
+            aria-expanded={showAllProjects}
+            onClick={() => setShowAllProjects((showAll) => !showAll)}
+          >
+            {showAllProjects ? 'Show fewer projects' : 'View all projects'}
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-200 ${showAllProjects ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        )}
       </div>
     </section>
   );

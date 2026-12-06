@@ -26,9 +26,13 @@ export function About() {
           >
             <div className="space-y-6">
               <p className="text-gray-700 dark:text-gray-300">
-                I'm a passionate QA Engineer and Automation Tester with a strong background in ensuring software quality
-                through both manual and automated testing approaches. Currently pursuing Software Engineering at FPT University
-                Ho Chi Minh (2020-2025), I bring hands-on experience from leading companies like FPT Software and CMC Global.
+                I'm a passionate and growth-oriented QA/QC professional with a Front-end Development background from
+                FPT University, bringing strong communication skills and a proactive mindset. Working across Game
+                Testing, Manual Testing, and Automation Testing, I have hands-on experience testing web applications,
+                mobile apps, and games—spanning internal systems, warehouse and distribution workflows, web apps, and
+                game products. By combining front-end intuition with both manual and automated testing approaches, I
+                collaborate closely with teams to catch issues early, improve user experience, and ensure reliable
+                software quality.
               </p>
 
               <p className="text-gray-700 dark:text-gray-300">
@@ -75,6 +79,25 @@ export function About() {
               <div className="pt-8 border-t border-gray-200 dark:border-gray-700">
                 <h3 className="text-black dark:text-white mb-4">Work Experience</h3>
                 <div className="space-y-4">
+                  <div className="sonat-experience-card">
+                    <img
+                      src="/img/sonat-logo.jpg"
+                      alt="Sonat Studio Game logo"
+                      className="sonat-experience-logo"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h4 className="text-black dark:text-white">Game Tester - Sonat Studio Game</h4>
+                        <span className="sonat-current-badge">Current</span>
+                      </div>
+                      <p className="text-gray-600 dark:text-gray-400 mt-1">Nov 17, 2025 - Present</p>
+                      <p className="text-gray-600 dark:text-gray-400 mt-2">
+                        Managed quality across game projects from prototype through production and ongoing maintenance.
+                        Improved workflows, developed internal tools to support operations, troubleshot issues, and
+                        provided customer support.
+                      </p>
+                    </div>
+                  </div>
                   <div>
                     <h4 className="text-black dark:text-white mb-1">QA Engineer - CMC Global</h4>
                     <p className="text-gray-600 dark:text-gray-400">Nov 2024 - May 2025</p>
@@ -107,8 +130,8 @@ export function About() {
               <div className="absolute inset-0 bg-[#00A86B] rounded-3xl transform rotate-6"></div>
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                 <ImageWithFallback
-                  src="img\AVT3.jpeg"
-                  alt="Professional developer at work"
+                  src="/img/life-01.jpg"
+                  alt="A personal photo of Nguyễn Quang Huy"
                   className="w-full h-[600px] object-cover"
                 />
               </div>
